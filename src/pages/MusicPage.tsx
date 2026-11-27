@@ -110,6 +110,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                     <TrackCoverTile
                       number={track.number}
                       title={track.title}
+                      coverUrl={track.coverUrl}
                       accentColor={track.accentColor}
                       size="sm"
                     />
@@ -187,6 +188,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                     <TrackCoverTile
                       number={track.number}
                       title={track.title}
+                      coverUrl={track.coverUrl}
                       accentColor={track.accentColor}
                       size="sm"
                     />
@@ -278,6 +280,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                     <TrackCoverTile
                       number={track.number}
                       title={track.title}
+                      coverUrl={track.coverUrl}
                       accentColor={track.accentColor}
                       size="sm"
                     />

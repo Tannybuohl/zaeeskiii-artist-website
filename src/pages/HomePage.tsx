@@ -143,6 +143,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     number={FEATURED_TRACK.number}
                     title={FEATURED_TRACK.title}
                     genre={FEATURED_TRACK.genre}
+                    coverUrl={FEATURED_TRACK.coverUrl}
                     accentColor={FEATURED_TRACK.accentColor}
                     size="md"
                   />
@@ -252,6 +253,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 number={FEATURED_TRACK.number}
                 title={FEATURED_TRACK.title}
                 genre={FEATURED_TRACK.genre}
+                coverUrl={FEATURED_TRACK.coverUrl}
                 accentColor={FEATURED_TRACK.accentColor}
                 size="lg"
               />
@@ -360,6 +362,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <TrackCoverTile
                       number={track.number}
                       title={track.title}
+                      coverUrl={track.coverUrl}
                       accentColor={track.accentColor}
                       size="sm"
                     />

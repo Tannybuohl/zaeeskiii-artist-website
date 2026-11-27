@@ -1,6 +1,7 @@
 import { Fragment, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
 import { ARTIST, CONNECT_LINKS, type RoutePath } from '../data/artist';
+import { TrackCoverTile } from '../components/TrackCoverTile';
 import { WaveformGraphic } from '../components/WaveformGraphic';
 
 function WrapAtSlashUrl({ url }: { url: string }) {
@@ -104,13 +105,24 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
                     />
                   </div>
 
-                  <div className="mt-6 min-w-0">
-                    <p className="font-mono text-xs uppercase tracking-wider text-white/55">
-                      {item.platform}
-                    </p>
-                    <h2 className="mt-2 font-display text-[clamp(1.35rem,6.2vw,2.75rem)] font-extrabold tracking-tight text-white transition-colors group-hover:text-[#00FF66] [overflow-wrap:normal] [word-break:normal]">
-                      {item.handle}
-                    </h2>
+                  <div className="mt-6 flex min-w-0 items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="font-mono text-xs uppercase tracking-wider text-white/55">
+                        {item.platform}
+                      </p>
+                      <h2 className="mt-2 font-display text-[clamp(1.35rem,6.2vw,2.75rem)] font-extrabold tracking-tight text-white transition-colors group-hover:text-[#00FF66] [overflow-wrap:normal] [word-break:normal]">
+                        {item.handle}
+                      </h2>
+                    </div>
+                    {item.artworkUrl && (
+                      <TrackCoverTile
+                        number={item.number}
+                        title="activeee"
+                        coverUrl={item.artworkUrl}
+                        accentColor={item.accent}
+                        size="sm"
+                      />
+                    )}
                   </div>
 
                   {/* Platform-specific real stats/bio/single/spotlight */}

@@ -1,7 +1,10 @@
+import { useEffect, useState } from 'react';
+
 interface TrackCoverTileProps {
   number: string;
   title: string;
   genre?: string;
+  coverUrl?: string;
   accentColor?: string;
   size?: 'sm' | 'md' | 'lg';
 }
@@ -10,10 +13,37 @@ export function TrackCoverTile({
   number,
   title,
   genre,
+  coverUrl,
   accentColor = '#00FF66',
   size = 'md',
 }: TrackCoverTileProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [coverUrl]);
+
+  const showImage = Boolean(coverUrl) && !imgFailed;
+
   if (size === 'sm') {
+    if (showImage) {
+      return (
+        <div
+          className="h-16 w-16 shrink-0 overflow-hidden border bg-[#08080A]"
+          style={{ borderColor: `${accentColor}66` }}
+        >
+          <img
+            src={coverUrl}
+            alt={`${title} cover art`}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover"
+          />
+        </div>
+      );
+    }
+
     return (
       <div
         className="flex h-16 w-16 shrink-0 flex-col justify-between border bg-[#08080A] p-2"
@@ -34,6 +64,24 @@ export function TrackCoverTile({
   }
 
   if (size === 'lg') {
+    if (showImage) {
+      return (
+        <div
+          className="relative aspect-square min-h-[240px] w-full overflow-hidden border bg-black lg:aspect-auto lg:h-full"
+          style={{ borderColor: `${accentColor}66` }}
+        >
+          <img
+            src={coverUrl}
+            alt={`${title} cover art`}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover"
+          />
+        </div>
+      );
+    }
+
     return (
       <div
         className="relative flex min-h-[240px] w-full flex-col justify-between overflow-hidden border bg-black p-6 sm:p-8 lg:h-full"
@@ -68,6 +116,24 @@ export function TrackCoverTile({
           style={{
             background: `linear-gradient(90deg, ${accentColor}, #8B5CF6, #EC4899)`,
           }}
+        />
+      </div>
+    );
+  }
+
+  if (showImage) {
+    return (
+      <div
+        className="h-28 w-28 shrink-0 overflow-hidden border bg-[#08080A]"
+        style={{ borderColor: `${accentColor}77` }}
+      >
+        <img
+          src={coverUrl}
+          alt={`${title} cover art`}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setImgFailed(true)}
+          className="h-full w-full object-cover"
         />
       </div>
     );
