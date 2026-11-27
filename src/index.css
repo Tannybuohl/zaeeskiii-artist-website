@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --color-mosh-bg: #08080A;
+  --color-mosh-black: #000000;
+  --color-mosh-green: #00FF66;
+  --color-mosh-purple: #8B5CF6;
+  --color-mosh-pink: #EC4899;
+  --color-mosh-red: #EF4444;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    background-color: #08080A;
+    color: #FFFFFF;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  body {
+    background-color: #08080A;
+    color: #FFFFFF;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.mosh-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.brutalist-headline {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  text-shadow:
+    -2px 0 0 rgba(236, 72, 153, 0.45),
+    2px 0 0 rgba(0, 255, 102, 0.45),
+    0 0 38px rgba(139, 92, 246, 0.25);
+}
+
+.green-glow-btn {
+  background-color: #00FF66;
+  color: #000000;
+  box-shadow: 0 0 24px rgba(0, 255, 102, 0.32);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.green-glow-btn:hover {
+  background-color: #26FF7E;
+  box-shadow: 0 0 36px rgba(0, 255, 102, 0.62);
+  transform: translateY(-1px);
+}
+
+.green-glow-btn:active {
+  transform: translateY(0);
+}

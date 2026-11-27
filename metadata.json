@@ -1,0 +1,6 @@
+{
+  "name": "ZAEESKIII",
+  "description": "Hip hop / trap artist Zaeeskiii from Dallas, TX, USA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
