@@ -1,6 +1,7 @@
 interface WaveformGraphicProps {
   variant?: 'hero' | 'track' | 'compact';
   accentColor?: string;
+  animated?: boolean;
   className?: string;
 }
 
@@ -13,6 +14,7 @@ const WIDE_BARS = [
 export function WaveformGraphic({
   variant = 'compact',
   accentColor = '#00FF66',
+  animated = false,
   className = '',
 }: WaveformGraphicProps) {
   if (variant === 'compact') {
@@ -34,6 +36,8 @@ export function WaveformGraphic({
               width="3"
               height={barHeight}
               fill={idx % 4 === 0 ? accentColor : 'rgba(255,255,255,0.28)'}
+              className={animated ? 'wave-bar-animated' : undefined}
+              style={animated ? { animationDelay: `${idx * 90}ms` } : undefined}
             />
           );
         })}
@@ -75,6 +79,8 @@ export function WaveformGraphic({
             width="4"
             height={barHeight}
             fill={color}
+            className={animated ? 'wave-bar-animated' : undefined}
+            style={animated ? { animationDelay: `${idx * 55}ms` } : undefined}
           />
         );
       })}

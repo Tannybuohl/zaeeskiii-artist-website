@@ -29,7 +29,7 @@ export function TrackCoverTile({
     if (showImage) {
       return (
         <div
-          className="h-16 w-16 shrink-0 overflow-hidden border bg-[#08080A]"
+          className="track-cover-tile h-16 w-16 shrink-0 overflow-hidden border bg-[#08080A]"
           style={{ borderColor: `${accentColor}66` }}
         >
           <img
@@ -38,7 +38,7 @@ export function TrackCoverTile({
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover"
+            className="track-cover-img h-full w-full object-cover"
           />
         </div>
       );
@@ -46,7 +46,7 @@ export function TrackCoverTile({
 
     return (
       <div
-        className="flex h-16 w-16 shrink-0 flex-col justify-between border bg-[#08080A] p-2"
+        className="track-cover-tile flex h-16 w-16 shrink-0 flex-col justify-between border bg-[#08080A] p-2"
         style={{ borderColor: `${accentColor}66` }}
         aria-hidden="true"
       >
@@ -67,7 +67,7 @@ export function TrackCoverTile({
     if (showImage) {
       return (
         <div
-          className="relative aspect-square min-h-[240px] w-full overflow-hidden border bg-black lg:aspect-auto lg:h-full"
+          className="track-cover-tile relative aspect-square min-h-[240px] w-full overflow-hidden border bg-black lg:aspect-auto lg:h-full"
           style={{ borderColor: `${accentColor}66` }}
         >
           <img
@@ -76,7 +76,7 @@ export function TrackCoverTile({
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover"
+            className="track-cover-img h-full w-full object-cover"
           />
         </div>
       );
@@ -84,7 +84,7 @@ export function TrackCoverTile({
 
     return (
       <div
-        className="relative flex min-h-[240px] w-full flex-col justify-between overflow-hidden border bg-black p-6 sm:p-8 lg:h-full"
+        className="track-cover-tile relative flex min-h-[240px] w-full flex-col justify-between overflow-hidden border bg-black p-6 sm:p-8 lg:h-full"
         style={{ borderColor: `${accentColor}66` }}
       >
         <div
@@ -124,7 +124,7 @@ export function TrackCoverTile({
   if (showImage) {
     return (
       <div
-        className="h-28 w-28 shrink-0 overflow-hidden border bg-[#08080A]"
+        className="track-cover-tile h-28 w-28 shrink-0 overflow-hidden border bg-[#08080A]"
         style={{ borderColor: `${accentColor}77` }}
       >
         <img
@@ -133,7 +133,7 @@ export function TrackCoverTile({
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
-          className="h-full w-full object-cover"
+          className="track-cover-img h-full w-full object-cover"
         />
       </div>
     );
@@ -141,7 +141,7 @@ export function TrackCoverTile({
 
   return (
     <div
-      className="flex h-28 w-28 shrink-0 flex-col justify-between border bg-[#08080A] p-3"
+      className="track-cover-tile flex h-28 w-28 shrink-0 flex-col justify-between border bg-[#08080A] p-3"
       style={{ borderColor: `${accentColor}77` }}
       aria-hidden="true"
     >

@@ -8,6 +8,7 @@ import {
   TRACK_NOTES,
   type RoutePath,
 } from '../data/artist';
+import { CountUpValue } from '../components/CountUpValue';
 import { TrackCoverTile } from '../components/TrackCoverTile';
 import { WaveformGraphic } from '../components/WaveformGraphic';
 
@@ -29,7 +30,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
       <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
         <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-12 lg:px-12 lg:py-16">
           <div className="mb-8 flex flex-col items-start gap-4 border-b border-white/15 pb-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-            <div className="min-w-0">
+            <div data-reveal-heading className="min-w-0">
               <p className="font-mono text-xs tracking-wider text-[#00FF66]">
                 02 MUSIC
               </p>
@@ -48,7 +49,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                 Catalog Size
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-[#00FF66] tabular-nums">
-                {ARTIST.trackCountLabel}
+                <CountUpValue value={ARTIST.trackCount} suffix=" tracks" />
               </p>
             </div>
             <div className="border-b border-white/15 p-5 lg:border-b-0 lg:border-r">
@@ -56,7 +57,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                 Total Plays
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-white tabular-nums">
-                {ARTIST.totalPlaysLabel}
+                <CountUpValue value={ARTIST.totalPlays} suffix=" plays" />
               </p>
             </div>
             <div className="border-b border-white/15 p-5 sm:border-b-0 sm:border-r">
@@ -64,7 +65,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                 Followers
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-[#8B5CF6] tabular-nums">
-                {ARTIST.followersLabel}
+                <CountUpValue value={ARTIST.followers} suffix=" followers" />
               </p>
             </div>
             <div className="p-5">
@@ -80,9 +81,9 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
       </section>
 
       {/* 2) TOP 6 TABLE */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
-          <div className="mb-8 border-b border-white/15 pb-5">
+          <div data-reveal-heading className="mb-8 border-b border-white/15 pb-5">
             <p className="font-mono text-xs tracking-wider text-[#8B5CF6]">
               MOST PLAYED
             </p>
@@ -100,11 +101,12 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
               <span className="col-span-2 text-right">BandLab</span>
             </div>
 
-            <ol className="divide-y divide-white/15">
+            <ol data-stagger-group className="divide-y divide-white/15">
               {topSix.map((track) => (
                 <li
                   key={track.number}
-                  className="group grid grid-cols-1 items-start gap-4 px-4 py-5 transition-colors hover:bg-white/[0.03] sm:px-6 lg:grid-cols-12 lg:items-center"
+                  data-stagger-item
+                  className="track-row-lift group grid grid-cols-1 items-start gap-4 px-4 py-5 hover:bg-white/[0.04] sm:px-6 lg:grid-cols-12 lg:items-center"
                 >
                   <div className="flex min-w-0 items-center gap-4 lg:col-span-5">
                     <TrackCoverTile
@@ -119,7 +121,8 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                         {track.title}
                       </h3>
                       <p className="mt-1 font-mono text-xs text-white/60 tabular-nums lg:hidden">
-                        {track.genre} / {track.playsLabel} / {track.date} / {track.duration}
+                        {track.genre} / <CountUpValue value={track.plays} suffix=" plays" /> /{' '}
+                        {track.date} / {track.duration}
                       </p>
                     </div>
                   </div>
@@ -128,7 +131,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                     {track.genre}
                   </div>
                   <div className="hidden font-mono text-sm font-bold text-[#00FF66] tabular-nums lg:col-span-1 lg:block">
-                    {track.plays}
+                    <CountUpValue value={track.plays} />
                   </div>
                   <div className="hidden font-mono text-xs text-white/75 tabular-nums lg:col-span-2 lg:block">
                     {track.date} / {track.duration}
@@ -152,10 +155,13 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
       </section>
 
       {/* 3) FULL CATALOG — ALL 20 TRACKS */}
-      <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
+      <section
+        data-reveal-section
+        className="border-b border-white/15 bg-[#08080A] mosh-grid-bg"
+      >
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-20">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-5">
-            <div>
+            <div data-reveal-heading>
               <p className="font-mono text-xs tracking-wider text-[#00FF66]">
                 COMPLETE ARCHIVE
               </p>
@@ -178,11 +184,12 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
               <span className="col-span-2 text-right">BandLab</span>
             </div>
 
-            <ol className="divide-y divide-white/15">
+            <ol data-stagger-group className="divide-y divide-white/15">
               {TRACKS.map((track) => (
                 <li
                   key={track.number}
-                  className="group grid grid-cols-1 items-start gap-4 px-4 py-5 transition-colors hover:bg-white/[0.03] sm:px-6 lg:grid-cols-12 lg:items-center"
+                  data-stagger-item
+                  className="track-row-lift group grid grid-cols-1 items-start gap-4 px-4 py-5 hover:bg-white/[0.04] sm:px-6 lg:grid-cols-12 lg:items-center"
                 >
                   <div className="flex min-w-0 items-center gap-4 lg:col-span-4">
                     <TrackCoverTile
@@ -206,7 +213,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                       /
                     </span>
                     <span className="font-bold text-[#00FF66] tabular-nums">
-                      {track.plays}
+                      <CountUpValue value={track.plays} />
                     </span>
                     <span aria-hidden="true" className="text-white/25">
                       /
@@ -223,7 +230,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                     {track.genre}
                   </div>
                   <div className="hidden font-mono text-sm font-bold text-[#00FF66] tabular-nums lg:col-span-1 lg:block">
-                    {track.plays}
+                    <CountUpValue value={track.plays} />
                   </div>
                   <div className="hidden font-mono text-xs text-white/80 tabular-nums lg:col-span-2 lg:block">
                     {track.date}
@@ -251,9 +258,9 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
       </section>
 
       {/* 4) LATEST SECTION (NOV 2026 RELEASES) */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
-          <div className="mb-8 border-b border-white/15 pb-5">
+          <div data-reveal-heading className="mb-8 border-b border-white/15 pb-5">
             <p className="font-mono text-xs tracking-wider text-[#EC4899]">
               NOV 2026 RELEASES
             </p>
@@ -262,11 +269,15 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+          >
             {LATEST_NOV_TRACKS.map((track) => (
               <div
                 key={track.number}
-                className="flex min-w-0 flex-col justify-between border border-white/15 bg-[#08080A] p-5 transition-colors hover:border-[#EC4899]/60"
+                data-stagger-item
+                className="track-row-lift group flex min-w-0 flex-col justify-between border border-white/15 bg-[#08080A] p-5 hover:border-[#EC4899]/60"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3 font-mono text-xs tabular-nums">
@@ -285,11 +296,11 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                       size="sm"
                     />
                     <div className="min-w-0">
-                      <h3 className="font-display text-2xl font-extrabold text-white [overflow-wrap:normal] [word-break:normal]">
+                      <h3 className="font-display text-2xl font-extrabold text-white transition-colors group-hover:text-[#00FF66] [overflow-wrap:normal] [word-break:normal]">
                         {track.title}
                       </h3>
                       <p className="mt-1 font-mono text-xs text-[#00FF66] tabular-nums">
-                        {track.playsLabel} / {track.duration}
+                        <CountUpValue value={track.plays} suffix=" plays" /> / {track.duration}
                       </p>
                     </div>
                   </div>
@@ -313,9 +324,12 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
       </section>
 
       {/* 5) TRACK NOTES (REAL DESCRIPTIONS ONLY) */}
-      <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
+      <section
+        data-reveal-section
+        className="border-b border-white/15 bg-[#08080A] mosh-grid-bg"
+      >
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
-          <div className="mb-8 border-b border-white/15 pb-5">
+          <div data-reveal-heading className="mb-8 border-b border-white/15 pb-5">
             <p className="font-mono text-xs tracking-wider text-[#00FF66]">
               TRACK NOTES
             </p>
@@ -324,10 +338,14 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 gap-6 lg:grid-cols-2"
+          >
             {TRACK_NOTES.map((note) => (
               <div
                 key={note.number}
+                data-stagger-item
                 className="flex min-w-0 flex-col justify-between border border-white/15 bg-black p-6 lg:p-8"
               >
                 <div>
@@ -377,11 +395,11 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
       </section>
 
       {/* 6) LISTEN ON BANDLAB CALL-TO-ACTION */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
           <div className="border border-[#00FF66]/45 bg-[#08080A] p-6 lg:p-10">
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7">
+              <div data-reveal-heading className="lg:col-span-7">
                 <p className="font-mono text-xs uppercase tracking-wider text-[#00FF66]">
                   BANDLAB
                 </p>
@@ -392,7 +410,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                   {FEATURED_TRACK.playsLabel} / {FEATURED_TRACK.date} / {FEATURED_TRACK.duration}
                 </p>
                 <div className="mt-5 border border-white/10 bg-black p-4">
-                  <WaveformGraphic variant="track" className="h-10 w-full" />
+                  <WaveformGraphic variant="track" animated className="h-10 w-full" />
                 </div>
               </div>
 

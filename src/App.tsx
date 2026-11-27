@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import type { RoutePath } from './data/artist';
+import { usePageMotion } from './hooks/usePageMotion';
 import { AboutPage } from './pages/AboutPage';
 import { ConnectPage } from './pages/ConnectPage';
 import { HomePage } from './pages/HomePage';
@@ -19,6 +20,9 @@ export default function App() {
   const [currentRoute, setCurrentRoute] = useState<RoutePath>(() =>
     parseHashRoute(window.location.hash)
   );
+  const mainRef = useRef<HTMLElement | null>(null);
+
+  usePageMotion(mainRef, currentRoute);
 
   useEffect(() => {
     if (!window.location.hash) {
@@ -50,11 +54,13 @@ export default function App() {
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-[#08080A] text-white">
       <Navbar currentRoute={currentRoute} onNavigate={navigate} />
-      <main className="min-w-0 flex-1">
-        {currentRoute === '/' && <HomePage onNavigate={navigate} />}
-        {currentRoute === '/music' && <MusicPage onNavigate={navigate} />}
-        {currentRoute === '/about' && <AboutPage onNavigate={navigate} />}
-        {currentRoute === '/connect' && <ConnectPage onNavigate={navigate} />}
+      <main ref={mainRef} className="min-w-0 flex-1">
+        <div key={currentRoute} className="page-transition">
+          {currentRoute === '/' && <HomePage onNavigate={navigate} />}
+          {currentRoute === '/music' && <MusicPage onNavigate={navigate} />}
+          {currentRoute === '/about' && <AboutPage onNavigate={navigate} />}
+          {currentRoute === '/connect' && <ConnectPage onNavigate={navigate} />}
+        </div>
       </main>
       <Footer />
     </div>

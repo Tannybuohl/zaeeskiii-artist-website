@@ -8,6 +8,8 @@ import {
   VISUAL_ASSETS,
   type RoutePath,
 } from '../data/artist';
+import { CountUpValue } from '../components/CountUpValue';
+import { MarqueeStrip } from '../components/MarqueeStrip';
 import { TrackCoverTile } from '../components/TrackCoverTile';
 import { WaveformGraphic } from '../components/WaveformGraphic';
 
@@ -61,10 +63,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          {/* Giant Brutalist Artist Headline */}
+          {/* Giant Brutalist Artist Headline — Staggered Letter Entrance */}
           <div className="mb-8 min-w-0 sm:mb-10">
-            <h1 className="brutalist-headline max-w-full text-[clamp(2.15rem,9.8vw,9.25rem)] uppercase text-white [overflow-wrap:normal] [word-break:normal]">
-              {ARTIST.name}
+            <h1
+              aria-label={ARTIST.name}
+              className="brutalist-headline max-w-full whitespace-nowrap text-[clamp(2rem,9.4vw,9.25rem)] uppercase text-white [overflow-wrap:normal] [word-break:normal]"
+            >
+              {ARTIST.name.split('').map((char, idx) => (
+                <span key={idx} data-hero-letter className="inline-block">
+                  {char}
+                </span>
+              ))}
             </h1>
           </div>
 
@@ -83,7 +92,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#08080A] via-[#120A1E] to-black p-6 sm:p-8">
-                    <WaveformGraphic variant="hero" className="w-full max-w-lg" />
+                    <WaveformGraphic variant="hero" animated className="w-full max-w-lg" />
                   </div>
                 )}
                 <div
@@ -114,7 +123,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     Plays
                   </p>
                   <p className="mt-1.5 font-mono text-base font-bold text-[#00FF66] tabular-nums">
-                    {ARTIST.totalPlaysLabel}
+                    <CountUpValue value={ARTIST.totalPlays} suffix=" plays" />
                   </p>
                 </div>
                 <div className="min-w-0 p-4 sm:p-5">
@@ -122,14 +131,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     Followers
                   </p>
                   <p className="mt-1.5 font-mono text-base font-bold text-white tabular-nums">
-                    {ARTIST.followersLabel}
+                    <CountUpValue value={ARTIST.followers} suffix=" followers" />
                   </p>
                 </div>
               </div>
             </div>
 
             {/* Right: Featured Track Card — 'in my zone' */}
-            <div className="flex min-w-0 flex-col justify-between border border-[#00FF66]/45 bg-black p-5 sm:p-6 lg:col-span-5 lg:p-8">
+            <div className="group flex min-w-0 flex-col justify-between border border-[#00FF66]/45 bg-black p-5 sm:p-6 lg:col-span-5 lg:p-8">
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-4 font-mono text-xs tracking-wider">
                   <span className="text-[#00FF66]">FEATURED TRACK</span>
@@ -139,21 +148,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:gap-5">
-                  <TrackCoverTile
-                    number={FEATURED_TRACK.number}
-                    title={FEATURED_TRACK.title}
-                    genre={FEATURED_TRACK.genre}
-                    coverUrl={FEATURED_TRACK.coverUrl}
-                    accentColor={FEATURED_TRACK.accentColor}
-                    size="md"
-                  />
+                  <div data-hero-cover className="shrink-0">
+                    <TrackCoverTile
+                      number={FEATURED_TRACK.number}
+                      title={FEATURED_TRACK.title}
+                      genre={FEATURED_TRACK.genre}
+                      coverUrl={FEATURED_TRACK.coverUrl}
+                      accentColor={FEATURED_TRACK.accentColor}
+                      size="md"
+                    />
+                  </div>
 
                   <div className="min-w-0 flex-1">
                     <h2 className="font-display text-[clamp(1.65rem,7vw,2.25rem)] font-extrabold tracking-tight text-white [overflow-wrap:normal] [word-break:normal]">
                       {FEATURED_TRACK.title}
                     </h2>
                     <p className="mt-2 font-mono text-sm font-bold text-[#00FF66] tabular-nums">
-                      {FEATURED_TRACK.playsLabel}
+                      <CountUpValue value={FEATURED_TRACK.plays} suffix=" plays" />
                     </p>
                     <p className="mt-1 font-mono text-xs text-white/65 tabular-nums">
                       {FEATURED_TRACK.date} / {FEATURED_TRACK.duration}
@@ -161,8 +172,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
                 </div>
 
-                <div className="mt-6 border border-white/10 bg-[#08080A] p-4 sm:mt-8">
-                  <WaveformGraphic variant="hero" className="h-12 w-full sm:h-14" />
+                <div className="hero-waveform-pulse mt-6 border border-white/10 bg-[#08080A] p-4 sm:mt-8">
+                  <WaveformGraphic variant="hero" animated className="h-12 w-full sm:h-14" />
                 </div>
               </div>
 
@@ -182,43 +193,61 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
+      {/* NEON MARQUEE STRIP */}
+      <MarqueeStrip />
+
       {/* 2) STATS STRIP */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-12 lg:py-12">
-          <div className="grid grid-cols-1 border border-white/15 bg-[#08080A] sm:grid-cols-2 lg:grid-cols-5">
-            <div className="min-w-0 border-b border-white/15 p-5 sm:border-r lg:border-b-0">
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 border border-white/15 bg-[#08080A] sm:grid-cols-2 lg:grid-cols-5"
+          >
+            <div
+              data-stagger-item
+              className="min-w-0 border-b border-white/15 p-5 sm:border-r lg:border-b-0"
+            >
               <p className="font-mono text-xs uppercase tracking-wider text-white/55">
                 Plays
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-[#00FF66] tabular-nums">
-                {ARTIST.totalPlaysLabel}
+                <CountUpValue value={ARTIST.totalPlays} suffix=" plays" />
               </p>
             </div>
-            <div className="min-w-0 border-b border-white/15 p-5 lg:border-b-0 lg:border-r">
+            <div
+              data-stagger-item
+              className="min-w-0 border-b border-white/15 p-5 lg:border-b-0 lg:border-r"
+            >
               <p className="font-mono text-xs uppercase tracking-wider text-white/55">
                 Followers
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-white tabular-nums">
-                {ARTIST.followersLabel}
+                <CountUpValue value={ARTIST.followers} suffix=" followers" />
               </p>
             </div>
-            <div className="min-w-0 border-b border-white/15 p-5 sm:border-r lg:border-b-0">
+            <div
+              data-stagger-item
+              className="min-w-0 border-b border-white/15 p-5 sm:border-r lg:border-b-0"
+            >
               <p className="font-mono text-xs uppercase tracking-wider text-white/55">
                 Following
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-[#8B5CF6] tabular-nums">
-                {ARTIST.followingLabel}
+                <CountUpValue value={ARTIST.following} suffix=" following" />
               </p>
             </div>
-            <div className="min-w-0 border-b border-white/15 p-5 sm:border-b-0 lg:border-r">
+            <div
+              data-stagger-item
+              className="min-w-0 border-b border-white/15 p-5 sm:border-b-0 lg:border-r"
+            >
               <p className="font-mono text-xs uppercase tracking-wider text-white/55">
                 Catalog
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-[#EC4899] tabular-nums">
-                {ARTIST.trackCountLabel}
+                <CountUpValue value={ARTIST.trackCount} suffix=" tracks" />
               </p>
             </div>
-            <div className="min-w-0 p-5 sm:col-span-2 lg:col-span-1">
+            <div data-stagger-item className="min-w-0 p-5 sm:col-span-2 lg:col-span-1">
               <p className="font-mono text-xs uppercase tracking-wider text-white/55">
                 Origin
               </p>
@@ -231,10 +260,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 3) FEATURED "IN MY ZONE" DEEP SPOTLIGHT */}
-      <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
+      <section
+        data-reveal-section
+        className="border-b border-white/15 bg-[#08080A] mosh-grid-bg"
+      >
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-20">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-5">
-            <div>
+            <div data-reveal-heading>
               <p className="font-mono text-xs tracking-wider text-[#00FF66]">
                 FEATURED SPOTLIGHT
               </p>
@@ -248,7 +280,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="group lg:col-span-5">
               <TrackCoverTile
                 number={FEATURED_TRACK.number}
                 title={FEATURED_TRACK.title}
@@ -276,7 +308,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       Plays
                     </p>
                     <p className="mt-1.5 font-mono text-lg font-bold text-[#00FF66] tabular-nums">
-                      {FEATURED_TRACK.playsLabel}
+                      <CountUpValue value={FEATURED_TRACK.plays} suffix=" plays" />
                     </p>
                   </div>
                   <div className="border border-white/15 bg-[#08080A] p-4">
@@ -292,7 +324,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       Reactions
                     </p>
                     <p className="mt-1.5 font-mono text-lg font-bold text-[#EC4899] tabular-nums">
-                      {FEATURED_TRACK.reactions}
+                      <CountUpValue value="1.72K" suffix=" reactions" />
                     </p>
                   </div>
                   <div className="border border-white/15 bg-[#08080A] p-4">
@@ -300,13 +332,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       Comments
                     </p>
                     <p className="mt-1.5 font-mono text-lg font-bold text-[#8B5CF6] tabular-nums">
-                      {FEATURED_TRACK.comments}
+                      <CountUpValue value="217" suffix=" comments" />
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-6 border border-white/10 bg-[#08080A] p-4">
-                  <WaveformGraphic variant="track" className="h-12 w-full" />
+                  <WaveformGraphic variant="track" animated className="h-12 w-full" />
                 </div>
               </div>
 
@@ -330,10 +362,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 4) TOP TRACKS PREVIEW (TOP 6) */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-20">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 border-b border-white/15 pb-5 sm:flex-row sm:items-end">
-            <div>
+            <div data-reveal-heading>
               <p className="font-mono text-xs tracking-wider text-[#8B5CF6]">
                 TOP TRACKS PREVIEW
               </p>
@@ -351,11 +383,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+          >
             {topSix.map((track) => (
               <div
                 key={track.number}
-                className="flex min-w-0 flex-col justify-between border border-white/15 bg-[#08080A] p-5 transition-colors hover:border-[#00FF66]/60"
+                data-stagger-item
+                className="track-row-lift group flex min-w-0 flex-col justify-between border border-white/15 bg-[#08080A] p-5 hover:border-[#00FF66]/60"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -367,12 +403,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       size="sm"
                     />
                     <div className="text-right font-mono text-xs tabular-nums">
-                      <p className="font-bold text-[#00FF66]">{track.playsLabel}</p>
+                      <p className="font-bold text-[#00FF66]">
+                        <CountUpValue value={track.plays} suffix=" plays" />
+                      </p>
                       <p className="mt-1 text-white/60">{track.genre}</p>
                     </div>
                   </div>
 
-                  <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-white [overflow-wrap:normal] [word-break:normal]">
+                  <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-white transition-colors group-hover:text-[#00FF66] [overflow-wrap:normal] [word-break:normal]">
                     {track.title}
                   </h3>
                   <p className="mt-2 font-mono text-xs text-white/65 tabular-nums">
@@ -398,10 +436,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 5) ABOUT TEASER */}
-      <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
+      <section
+        data-reveal-section
+        className="border-b border-white/15 bg-[#08080A] mosh-grid-bg"
+      >
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-20">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 border-b border-white/15 pb-5 sm:flex-row sm:items-end">
-            <div>
+            <div data-reveal-heading>
               <p className="font-mono text-xs tracking-wider text-[#EC4899]">
                 03 ABOUT
               </p>
@@ -442,9 +483,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 6) PLATFORMS STRIP */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
-          <div className="mb-8 border-b border-white/15 pb-5">
+          <div data-reveal-heading className="mb-8 border-b border-white/15 pb-5">
             <p className="font-mono text-xs tracking-wider text-[#00FF66]">
               PLATFORMS
             </p>
@@ -453,7 +494,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
+          >
             {PLATFORMS.map((platform) => {
               const cardContent = (
                 <>
@@ -494,9 +538,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 return (
                   <a
                     key={platform.name}
+                    data-stagger-item
                     href={`#${platform.internalRoute}`}
                     onClick={(e) => handleRouteClick(e, platform.internalRoute)}
-                    className="group flex min-h-[160px] flex-col justify-between border border-white/15 bg-[#08080A] p-5 transition-colors hover:border-[#00FF66]"
+                    className="track-row-lift group flex min-h-[160px] flex-col justify-between border border-white/15 bg-[#08080A] p-5 transition-colors hover:border-[#00FF66]"
                   >
                     {cardContent}
                   </a>
@@ -506,10 +551,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
               return (
                 <a
                   key={platform.name}
+                  data-stagger-item
                   href={platform.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex min-h-[160px] flex-col justify-between border border-white/15 bg-[#08080A] p-5 transition-colors hover:border-[#00FF66]"
+                  className="track-row-lift group flex min-h-[160px] flex-col justify-between border border-white/15 bg-[#08080A] p-5 transition-colors hover:border-[#00FF66]"
                 >
                   {cardContent}
                 </a>
@@ -520,10 +566,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 7) CONNECT CALL-TO-ACTION */}
-      <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
+      <section
+        data-reveal-section
+        className="border-b border-white/15 bg-[#08080A] mosh-grid-bg"
+      >
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
           <div className="flex flex-col items-stretch justify-between gap-6 border border-[#00FF66]/45 bg-black p-6 sm:flex-row sm:items-center lg:p-10">
-            <div className="min-w-0">
+            <div data-reveal-heading className="min-w-0">
               <p className="font-mono text-xs uppercase tracking-wider text-[#8B5CF6]">
                 04 CONNECT
               </p>

@@ -1,6 +1,7 @@
 import { Fragment, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
 import { ARTIST, CONNECT_LINKS, type RoutePath } from '../data/artist';
+import { CountUpValue } from '../components/CountUpValue';
 import { TrackCoverTile } from '../components/TrackCoverTile';
 import { WaveformGraphic } from '../components/WaveformGraphic';
 
@@ -42,7 +43,7 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
       <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
         <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-12 lg:px-12 lg:py-16">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 border-b border-white/15 pb-6 sm:mb-10 sm:flex-row sm:items-end">
-            <div>
+            <div data-reveal-heading>
               <p className="font-mono text-xs tracking-wider text-[#8B5CF6]">
                 04 CONNECT
               </p>
@@ -64,14 +65,15 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
           </div>
 
           {/* ONLY 4 Link Cards */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div data-stagger-group className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {CONNECT_LINKS.map((item) => (
               <a
                 key={item.platform}
+                data-stagger-item
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-[340px] min-w-0 flex-col justify-between border border-white/15 bg-black p-5 transition-all duration-150 hover:border-[#00FF66] hover:bg-[#0B0B10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF66] sm:p-8 lg:p-10"
+                className="track-row-lift group flex min-h-[340px] min-w-0 flex-col justify-between border border-white/15 bg-black p-5 transition-all duration-150 hover:border-[#00FF66] hover:bg-[#0B0B10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF66] sm:p-8 lg:p-10"
               >
                 <div className="min-w-0">
                   <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-4">
@@ -125,7 +127,6 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
                     )}
                   </div>
 
-                  {/* Platform-specific real stats/bio/single/spotlight */}
                   <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-white/85 tabular-nums">
                     {item.stats.map((stat, idx) => (
                       <Fragment key={stat}>
@@ -160,7 +161,7 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
 
                 <div className="mt-8 min-w-0">
                   <div className="mb-5 border border-white/10 bg-[#08080A] p-4">
-                    <WaveformGraphic variant="track" className="h-9 w-full" />
+                    <WaveformGraphic variant="track" animated className="h-9 w-full" />
                   </div>
 
                   <div className="flex flex-col items-stretch gap-4 border-t border-white/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
@@ -180,10 +181,10 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
       </section>
 
       {/* 2) SOUNDCLOUD SPOTLIGHT BREAKDOWN */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-5">
-            <div>
+            <div data-reveal-heading>
               <p className="font-mono text-xs tracking-wider text-[#00FF66]">
                 SOUNDCLOUD SPOTLIGHT
               </p>
@@ -192,15 +193,20 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
               </h2>
             </div>
             <span className="font-mono text-xs text-white/75 tabular-nums">
-              26 followers / 14 tracks
+              <CountUpValue value="26" suffix=" followers" /> /{' '}
+              <CountUpValue value="14" suffix=" tracks" />
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
+          >
             {soundcloud.spotlight?.map((trackTitle, idx) => (
               <div
                 key={trackTitle}
-                className="border border-white/15 bg-[#08080A] p-5"
+                data-stagger-item
+                className="track-row-lift border border-white/15 bg-[#08080A] p-5"
               >
                 <p className="font-mono text-xs text-[#00FF66] tabular-nums">
                   0{idx + 1}
@@ -215,10 +221,13 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
       </section>
 
       {/* 3) SPOTIFY & TIKTOK PROFILE DETAILS */}
-      <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
+      <section
+        data-reveal-section
+        className="border-b border-white/15 bg-[#08080A] mosh-grid-bg"
+      >
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="border border-white/15 bg-black p-6 lg:p-8">
+          <div data-stagger-group className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div data-stagger-item className="border border-white/15 bg-black p-6 lg:p-8">
               <p className="font-mono text-xs uppercase tracking-wider text-[#8B5CF6]">
                 Spotify
               </p>
@@ -245,7 +254,7 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
               </div>
             </div>
 
-            <div className="border border-white/15 bg-black p-6 lg:p-8">
+            <div data-stagger-item className="border border-white/15 bg-black p-6 lg:p-8">
               <p className="font-mono text-xs uppercase tracking-wider text-[#EF4444]">
                 TikTok
               </p>
@@ -258,7 +267,7 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
                     Followers
                   </p>
                   <p className="mt-1.5 font-mono text-base font-bold text-white tabular-nums">
-                    2,726 followers
+                    <CountUpValue value="2,726" suffix=" followers" />
                   </p>
                 </div>
                 <div className="border border-white/15 bg-[#08080A] p-4">
@@ -266,7 +275,7 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
                     Likes
                   </p>
                   <p className="mt-1.5 font-mono text-base font-bold text-[#EC4899] tabular-nums">
-                    22.1K likes
+                    <CountUpValue value="22.1K" suffix=" likes" />
                   </p>
                 </div>
               </div>
@@ -276,9 +285,9 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
       </section>
 
       {/* 4) VERBATIM PROFILE BIOS */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
-          <div className="mb-8 border-b border-white/15 pb-5">
+          <div data-reveal-heading className="mb-8 border-b border-white/15 pb-5">
             <p className="font-mono text-xs tracking-wider text-[#EC4899]">
               PROFILE BIOS
             </p>
@@ -287,8 +296,8 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <div className="border border-white/15 bg-[#08080A] p-6">
+          <div data-stagger-group className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div data-stagger-item className="border border-white/15 bg-[#08080A] p-6">
               <p className="font-mono text-xs uppercase tracking-wider text-[#00FF66]">
                 BandLab Bio
               </p>
@@ -296,7 +305,7 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
                 {ARTIST.bioVerbatim}
               </p>
             </div>
-            <div className="border border-white/15 bg-[#08080A] p-6">
+            <div data-stagger-item className="border border-white/15 bg-[#08080A] p-6">
               <p className="font-mono text-xs uppercase tracking-wider text-[#00FF66]">
                 SoundCloud Bio
               </p>
@@ -304,7 +313,7 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
                 {soundcloud.bio}
               </p>
             </div>
-            <div className="border border-white/15 bg-[#08080A] p-6">
+            <div data-stagger-item className="border border-white/15 bg-[#08080A] p-6">
               <p className="font-mono text-xs uppercase tracking-wider text-[#EF4444]">
                 TikTok Bio
               </p>
@@ -317,10 +326,13 @@ export function ConnectPage({ onNavigate }: ConnectPageProps) {
       </section>
 
       {/* 5) BANDLAB CATALOG CALLOUT (INTERNAL ROUTE) */}
-      <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
+      <section
+        data-reveal-section
+        className="border-b border-white/15 bg-[#08080A] mosh-grid-bg"
+      >
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
           <div className="flex flex-col items-stretch justify-between gap-6 border border-white/15 bg-black p-6 sm:flex-row sm:items-center lg:p-10">
-            <div>
+            <div data-reveal-heading>
               <p className="font-mono text-xs uppercase tracking-wider text-[#00FF66]">
                 02 MUSIC
               </p>

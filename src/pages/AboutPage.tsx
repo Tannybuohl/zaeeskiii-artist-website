@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
 import { ARTIST, PLATFORMS, type RoutePath } from '../data/artist';
+import { CountUpValue } from '../components/CountUpValue';
 import { WaveformGraphic } from '../components/WaveformGraphic';
 
 interface AboutPageProps {
@@ -19,7 +20,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
         <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-12 lg:px-12 lg:py-16">
           <div className="mb-8 flex flex-col items-start gap-4 border-b border-white/15 pb-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-            <div className="min-w-0">
+            <div data-reveal-heading className="min-w-0">
               <p className="font-mono text-xs tracking-wider text-[#EC4899]">
                 03 ABOUT
               </p>
@@ -52,7 +53,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* 2) SOUND + INFLUENCES */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="flex flex-col justify-between border border-white/15 bg-[#08080A] p-6 lg:col-span-7 lg:p-10">
@@ -64,6 +65,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   <WaveformGraphic
                     variant="compact"
                     accentColor="#8B5CF6"
+                    animated
                     className="h-5 w-20 shrink-0"
                   />
                 </div>
@@ -72,7 +74,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </p>
               </div>
               <div className="mt-8 border border-white/10 bg-black p-4">
-                <WaveformGraphic variant="track" className="h-10 w-full" />
+                <WaveformGraphic variant="track" animated className="h-10 w-full" />
               </div>
             </div>
 
@@ -80,10 +82,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <p className="font-mono text-xs uppercase tracking-wider text-[#EF4444]">
                 Influences
               </p>
-              <ul className="mt-5 divide-y divide-white/15 border-y border-white/15">
+              <ul
+                data-stagger-group
+                className="mt-5 divide-y divide-white/15 border-y border-white/15"
+              >
                 {ARTIST.influences.map((influence) => (
                   <li
                     key={influence}
+                    data-stagger-item
                     className="py-4 font-display text-2xl font-bold tracking-tight text-white transition-colors hover:text-[#00FF66]"
                   >
                     {influence}
@@ -96,9 +102,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* 3) FAVOURITE GENRES */}
-      <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
+      <section
+        data-reveal-section
+        className="border-b border-white/15 bg-[#08080A] mosh-grid-bg"
+      >
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
-          <div className="mb-8 border-b border-white/15 pb-5">
+          <div data-reveal-heading className="mb-8 border-b border-white/15 pb-5">
             <p className="font-mono text-xs tracking-wider text-[#EC4899]">
               FAVOURITE GENRES
             </p>
@@ -107,10 +116,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 border border-white/15 bg-black sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 border border-white/15 bg-black sm:grid-cols-2 lg:grid-cols-4"
+          >
             {ARTIST.favouriteGenres.map((genre, idx) => (
               <div
                 key={genre}
+                data-stagger-item
                 className={`p-6 lg:p-8 ${
                   idx < 3 ? 'border-b border-white/15 lg:border-b-0' : ''
                 } ${idx % 2 === 0 ? 'sm:border-r sm:border-white/15' : ''} ${
@@ -130,9 +143,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* 4) TALENTS */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
-          <div className="mb-8 border-b border-white/15 pb-5">
+          <div data-reveal-heading className="mb-8 border-b border-white/15 pb-5">
             <p className="font-mono text-xs tracking-wider text-[#00FF66]">
               ROLES
             </p>
@@ -141,11 +154,15 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
             {ARTIST.talents.map((talent, idx) => (
               <div
                 key={talent}
-                className="border border-white/15 bg-[#08080A] p-6 transition-colors hover:border-[#00FF66]/60"
+                data-stagger-item
+                className="track-row-lift border border-white/15 bg-[#08080A] p-6 transition-colors hover:border-[#00FF66]/60"
               >
                 <p className="font-mono text-xs text-[#00FF66] tabular-nums">
                   0{idx + 1}
@@ -160,9 +177,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* 5) STATS + ORIGIN */}
-      <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
+      <section
+        data-reveal-section
+        className="border-b border-white/15 bg-[#08080A] mosh-grid-bg"
+      >
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
-          <div className="mb-8 border-b border-white/15 pb-5">
+          <div data-reveal-heading className="mb-8 border-b border-white/15 pb-5">
             <p className="font-mono text-xs tracking-wider text-[#8B5CF6]">
               PROFILE NUMBERS
             </p>
@@ -171,8 +191,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 border border-white/15 bg-black sm:grid-cols-2 lg:grid-cols-5">
-            <div className="border-b border-white/15 p-6 sm:border-r lg:border-b-0">
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 border border-white/15 bg-black sm:grid-cols-2 lg:grid-cols-5"
+          >
+            <div
+              data-stagger-item
+              className="border-b border-white/15 p-6 sm:border-r lg:border-b-0"
+            >
               <p className="font-mono text-xs uppercase tracking-wider text-white/55">
                 Origin
               </p>
@@ -180,36 +206,45 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 {ARTIST.location}
               </p>
             </div>
-            <div className="border-b border-white/15 p-6 lg:border-b-0 lg:border-r">
+            <div
+              data-stagger-item
+              className="border-b border-white/15 p-6 lg:border-b-0 lg:border-r"
+            >
               <p className="font-mono text-xs uppercase tracking-wider text-white/55">
                 Plays
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-[#00FF66] tabular-nums">
-                {ARTIST.totalPlaysLabel}
+                <CountUpValue value={ARTIST.totalPlays} suffix=" plays" />
               </p>
             </div>
-            <div className="border-b border-white/15 p-6 sm:border-r lg:border-b-0">
+            <div
+              data-stagger-item
+              className="border-b border-white/15 p-6 sm:border-r lg:border-b-0"
+            >
               <p className="font-mono text-xs uppercase tracking-wider text-white/55">
                 Followers
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-white tabular-nums">
-                {ARTIST.followersLabel}
+                <CountUpValue value={ARTIST.followers} suffix=" followers" />
               </p>
             </div>
-            <div className="border-b border-white/15 p-6 sm:border-b-0 lg:border-r">
+            <div
+              data-stagger-item
+              className="border-b border-white/15 p-6 sm:border-b-0 lg:border-r"
+            >
               <p className="font-mono text-xs uppercase tracking-wider text-white/55">
                 Following
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-[#8B5CF6] tabular-nums">
-                {ARTIST.followingLabel}
+                <CountUpValue value={ARTIST.following} suffix=" following" />
               </p>
             </div>
-            <div className="p-6 sm:col-span-2 lg:col-span-1">
+            <div data-stagger-item className="p-6 sm:col-span-2 lg:col-span-1">
               <p className="font-mono text-xs uppercase tracking-wider text-white/55">
                 Tracks
               </p>
               <p className="mt-2 font-mono text-2xl font-bold text-[#EC4899] tabular-nums">
-                {ARTIST.trackCountLabel}
+                <CountUpValue value={ARTIST.trackCount} suffix=" tracks" />
               </p>
             </div>
           </div>
@@ -217,7 +252,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* 6) RECENT POST QUOTE (24 NOV 2026) */}
-      <section className="border-b border-white/15 bg-black">
+      <section data-reveal-section className="border-b border-white/15 bg-black">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
           <div className="border border-[#EC4899]/50 bg-[#08080A] p-6 sm:p-8 lg:p-12">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4 font-mono text-xs tracking-wider">
@@ -234,10 +269,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* 7) PLATFORMS */}
-      <section className="border-b border-white/15 bg-[#08080A] mosh-grid-bg">
+      <section
+        data-reveal-section
+        className="border-b border-white/15 bg-[#08080A] mosh-grid-bg"
+      >
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-12 lg:py-16">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 border-b border-white/15 pb-5 sm:flex-row sm:items-end">
-            <div>
+            <div data-reveal-heading>
               <p className="font-mono text-xs tracking-wider text-[#00FF66]">
                 PLATFORMS
               </p>
@@ -255,7 +293,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
+          >
             {PLATFORMS.map((platform) => {
               const inner = (
                 <>
@@ -296,9 +337,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 return (
                   <a
                     key={platform.name}
+                    data-stagger-item
                     href={`#${platform.internalRoute}`}
                     onClick={(e) => handleRouteClick(e, platform.internalRoute)}
-                    className="group flex min-h-[155px] flex-col justify-between border border-white/15 bg-black p-5 transition-colors hover:border-[#00FF66]"
+                    className="track-row-lift group flex min-h-[155px] flex-col justify-between border border-white/15 bg-black p-5 transition-colors hover:border-[#00FF66]"
                   >
                     {inner}
                   </a>
@@ -308,10 +350,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               return (
                 <a
                   key={platform.name}
+                  data-stagger-item
                   href={platform.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex min-h-[155px] flex-col justify-between border border-white/15 bg-black p-5 transition-colors hover:border-[#00FF66]"
+                  className="track-row-lift group flex min-h-[155px] flex-col justify-between border border-white/15 bg-black p-5 transition-colors hover:border-[#00FF66]"
                 >
                   {inner}
                 </a>
