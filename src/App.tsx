@@ -52,9 +52,9 @@ export default function App() {
       <Navbar currentRoute={currentRoute} onNavigate={navigate} />
       <main className="min-w-0 flex-1">
         {currentRoute === '/' && <HomePage onNavigate={navigate} />}
-        {currentRoute === '/music' && <MusicPage />}
-        {currentRoute === '/about' && <AboutPage />}
-        {currentRoute === '/connect' && <ConnectPage />}
+        {currentRoute === '/music' && <MusicPage onNavigate={navigate} />}
+        {currentRoute === '/about' && <AboutPage onNavigate={navigate} />}
+        {currentRoute === '/connect' && <ConnectPage onNavigate={navigate} />}
       </main>
       <Footer />
     </div>

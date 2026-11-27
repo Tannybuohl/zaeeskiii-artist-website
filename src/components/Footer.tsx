@@ -18,6 +18,10 @@ export function Footer() {
             /
           </span>
           <span>{ARTIST.followersLabel}</span>
+          <span aria-hidden="true" className="text-white/25">
+            /
+          </span>
+          <span>{ARTIST.trackCountLabel}</span>
         </div>
       </div>
     </footer>
