@@ -48,9 +48,9 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#08080A] text-white">
+    <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-[#08080A] text-white">
       <Navbar currentRoute={currentRoute} onNavigate={navigate} />
-      <main className="flex-1">
+      <main className="min-w-0 flex-1">
         {currentRoute === '/' && <HomePage onNavigate={navigate} />}
         {currentRoute === '/music' && <MusicPage />}
         {currentRoute === '/about' && <AboutPage />}

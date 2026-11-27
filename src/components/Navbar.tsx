@@ -1,5 +1,4 @@
 import { useState, type MouseEvent } from 'react';
-import { Menu, X } from 'lucide-react';
 import { ARTIST, type RoutePath } from '../data/artist';
 
 const NAV_LINKS: readonly { path: RoutePath; label: string }[] = [
@@ -24,18 +23,18 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/15 bg-[#08080A]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-6 lg:px-12">
+    <header className="sticky top-0 z-50 w-full border-b border-white/15 bg-[#08080A]/92 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 md:gap-8 lg:px-12">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="#/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="font-display text-xl font-extrabold tracking-tight text-white transition-colors hover:text-[#00FF66] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FF66] whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[44px] items-center font-display text-lg font-extrabold tracking-tight text-white transition-colors hover:text-[#00FF66] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FF66] sm:text-xl whitespace-nowrap shrink-0"
         >
           {ARTIST.name}
         </a>
 
-        {/* Zone 2: Page Navigation */}
+        {/* Zone 2: Desktop Page Navigation */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 font-mono text-xs tracking-wider"
@@ -68,7 +67,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Artist Stats & Location */}
+        {/* Zone 3: Desktop Artist Stats & Location */}
         <div className="hidden lg:flex items-center gap-3 font-mono text-xs tracking-wider text-white/75 tabular-nums whitespace-nowrap shrink-0">
           <span className="text-[#00FF66]">{ARTIST.navPlaysLabel}</span>
           <span aria-hidden="true" className="text-white/25">
@@ -81,22 +80,25 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           <span className="text-white/90">{ARTIST.shortLocation}</span>
         </div>
 
-        {/* Mobile Menu Trigger */}
+        {/* Mobile Hamburger Button (< 768px) */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex h-10 w-10 items-center justify-center border border-white/15 bg-black text-white transition-colors hover:border-[#00FF66] hover:text-[#00FF66] md:hidden whitespace-nowrap shrink-0"
+          aria-label="Toggle menu"
+          className="inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center border border-white/20 bg-black font-mono text-lg leading-none text-white transition-colors hover:border-[#00FF66] hover:text-[#00FF66] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FF66] md:hidden shrink-0"
         >
-          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          <span aria-hidden="true">{mobileOpen ? '✕' : '☰'}</span>
         </button>
       </div>
 
-      {/* Mobile Dropdown Navigation */}
+      {/* Full-Width Mobile Dropdown Panel (< 768px) */}
       {mobileOpen && (
-        <div className="border-t border-white/15 bg-black px-6 py-4 md:hidden">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-3 font-mono text-xs tracking-wider">
+        <div className="w-full border-t border-white/15 bg-black px-4 py-4 md:hidden">
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-col divide-y divide-white/10 border border-white/15 bg-[#08080A]"
+          >
             {NAV_LINKS.map((item) => {
               const isActive = currentRoute === item.path;
               return (
@@ -105,21 +107,28 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                   href={`#${item.path}`}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => handleLinkClick(e, item.path)}
-                  className={`py-2 transition-colors ${
-                    isActive ? 'font-bold text-[#00FF66]' : 'text-white/80 hover:text-white'
+                  className={`flex min-h-[48px] w-full items-center justify-between px-4 py-3 font-mono text-sm tracking-wider transition-colors ${
+                    isActive
+                      ? 'bg-[#00FF66]/10 font-bold text-[#00FF66]'
+                      : 'text-white/85 hover:bg-white/[0.04] hover:text-white'
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
                 </a>
               );
             })}
           </nav>
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3 font-mono text-[11px] text-white/70 tabular-nums">
-            <span className="text-[#00FF66]">{ARTIST.navPlaysLabel}</span>
-            <span aria-hidden="true">/</span>
-            <span>{ARTIST.navFollowersLabel}</span>
-            <span aria-hidden="true">/</span>
-            <span>{ARTIST.shortLocation}</span>
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-t border-white/10 pt-3 font-mono text-[11px] leading-relaxed text-white/75 tabular-nums sm:text-xs">
+            <span className="text-[#00FF66] whitespace-nowrap">{ARTIST.navPlaysLabel}</span>
+            <span aria-hidden="true" className="text-white/25">
+              /
+            </span>
+            <span className="whitespace-nowrap">{ARTIST.navFollowersLabel}</span>
+            <span aria-hidden="true" className="text-white/25">
+              /
+            </span>
+            <span className="whitespace-nowrap">{ARTIST.shortLocation}</span>
           </div>
         </div>
       )}
