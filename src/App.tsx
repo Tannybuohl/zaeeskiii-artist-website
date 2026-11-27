@@ -1,45 +1,60 @@
-import { useEffect, useState } from 'react';
-import { AboutSection } from './components/AboutSection';
-import { ConnectSection } from './components/ConnectSection';
+import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
-import { HeroSection } from './components/HeroSection';
-import { MusicSection } from './components/MusicSection';
 import { Navbar } from './components/Navbar';
+import type { RoutePath } from './data/artist';
+import { AboutPage } from './pages/AboutPage';
+import { ConnectPage } from './pages/ConnectPage';
+import { HomePage } from './pages/HomePage';
+import { MusicPage } from './pages/MusicPage';
 
-const SECTION_IDS = ['hero', 'music', 'about', 'connect'] as const;
+function parseHashRoute(hash: string): RoutePath {
+  const cleaned = hash.replace(/^#/, '').split('?')[0].toLowerCase();
+  if (cleaned === '/music') return '/music';
+  if (cleaned === '/about') return '/about';
+  if (cleaned === '/connect') return '/connect';
+  return '/';
+}
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<string>('hero');
+  const [currentRoute, setCurrentRoute] = useState<RoutePath>(() =>
+    parseHashRoute(window.location.hash)
+  );
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY + 140;
-      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(SECTION_IDS[i]);
-        if (el && el.offsetTop <= scrollY) {
-          setActiveSection(SECTION_IDS[i]);
-          return;
-        }
-      }
-      setActiveSection('hero');
+    if (!window.location.hash) {
+      window.history.replaceState(null, '', '#/');
+    }
+
+    const handleHashChange = () => {
+      const next = parseHashRoute(window.location.hash);
+      setCurrentRoute(next);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
+    window.addEventListener('hashchange', handleHashChange);
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('hashchange', handleHashChange);
     };
   }, []);
 
+  const navigate = useCallback((route: RoutePath) => {
+    const targetHash = `#${route}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    } else {
+      setCurrentRoute(route);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[#08080A] text-white">
-      <Navbar activeSection={activeSection} />
-      <main>
-        <HeroSection />
-        <MusicSection />
-        <AboutSection />
-        <ConnectSection />
+    <div className="flex min-h-screen flex-col bg-[#08080A] text-white">
+      <Navbar currentRoute={currentRoute} onNavigate={navigate} />
+      <main className="flex-1">
+        {currentRoute === '/' && <HomePage onNavigate={navigate} />}
+        {currentRoute === '/music' && <MusicPage />}
+        {currentRoute === '/about' && <AboutPage />}
+        {currentRoute === '/connect' && <ConnectPage />}
       </main>
       <Footer />
     </div>

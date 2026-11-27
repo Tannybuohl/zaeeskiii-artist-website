@@ -1,28 +1,26 @@
 import { useState, type MouseEvent } from 'react';
 import { Menu, X } from 'lucide-react';
-import { ARTIST } from '../data/artist';
+import { ARTIST, type RoutePath } from '../data/artist';
 
-const NAV_LINKS = [
-  { id: 'hero', label: '01 HERO' },
-  { id: 'music', label: '02 MUSIC' },
-  { id: 'about', label: '03 ABOUT' },
-  { id: 'connect', label: '04 CONNECT' },
-] as const;
+const NAV_LINKS: readonly { path: RoutePath; label: string }[] = [
+  { path: '/', label: '01 HOME' },
+  { path: '/music', label: '02 MUSIC' },
+  { path: '/about', label: '03 ABOUT' },
+  { path: '/connect', label: '04 CONNECT' },
+];
 
 interface NavbarProps {
-  activeSection: string;
+  currentRoute: RoutePath;
+  onNavigate: (route: RoutePath) => void;
 }
 
-export function Navbar({ activeSection }: NavbarProps) {
+export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+  const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, path: RoutePath) => {
     e.preventDefault();
     setMobileOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    onNavigate(path);
   };
 
   return (
@@ -30,37 +28,38 @@ export function Navbar({ activeSection }: NavbarProps) {
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-6 lg:px-12">
         {/* Zone 1: Brand Wordmark */}
         <a
-          href="#hero"
-          onClick={(e) => handleNavClick(e, 'hero')}
+          href="#/"
+          onClick={(e) => handleLinkClick(e, '/')}
           className="font-display text-xl font-extrabold tracking-tight text-white transition-colors hover:text-[#00FF66] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FF66] whitespace-nowrap shrink-0"
         >
           {ARTIST.name}
         </a>
 
-        {/* Zone 2: Section Navigation */}
+        {/* Zone 2: Page Navigation */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 font-mono text-xs tracking-wider"
         >
           {NAV_LINKS.map((item) => {
-            const isActive = activeSection === item.id;
+            const isActive = currentRoute === item.path;
             return (
               <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
+                key={item.path}
+                href={`#${item.path}`}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={(e) => handleLinkClick(e, item.path)}
                 className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00FF66] ${
                   isActive
-                    ? 'text-[#00FF66]'
+                    ? 'font-bold text-[#00FF66]'
                     : 'text-white/70 hover:text-white'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-0 left-0 h-px w-full transition-opacity duration-150 ${
+                  className={`absolute bottom-0 left-0 h-[2px] w-full transition-opacity duration-150 ${
                     isActive
-                      ? 'bg-[#00FF66] opacity-100'
+                      ? 'bg-[#00FF66] opacity-100 shadow-[0_0_10px_rgba(0,255,102,0.8)]'
                       : 'bg-white/40 opacity-0'
                   }`}
                 />
@@ -99,14 +98,15 @@ export function Navbar({ activeSection }: NavbarProps) {
         <div className="border-t border-white/15 bg-black px-6 py-4 md:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-3 font-mono text-xs tracking-wider">
             {NAV_LINKS.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = currentRoute === item.path;
               return (
                 <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => handleNavClick(e, item.id)}
+                  key={item.path}
+                  href={`#${item.path}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, item.path)}
                   className={`py-2 transition-colors ${
-                    isActive ? 'text-[#00FF66]' : 'text-white/80 hover:text-white'
+                    isActive ? 'font-bold text-[#00FF66]' : 'text-white/80 hover:text-white'
                   }`}
                 >
                   {item.label}
